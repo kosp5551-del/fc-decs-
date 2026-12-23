@@ -1,0 +1,11 @@
+{
+  "name": "fc-decs-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "start:mock": "node tools/serve.mjs --mock",
+    "start:local": "node tools/serve.mjs --local",
+    "test": "node --test"
+  }
+}

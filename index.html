@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#161617">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>FC DECS 세션 플래너</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="page">
+  <header class="side">
+    <p class="brand">FC DECS <span>세션 플래너</span></p>
+    <label class="semester-picker"><span class="sr-only">학기</span><select id="semester"></select></label>
+    <p id="status" class="status" role="status"></p>
+    <nav id="tabs" class="tabs" aria-label="이용자 페이지"></nav>
+    <div class="tools">
+      <button id="share" type="button" class="primary-button share" hidden>초대 링크 복사</button>
+      <button id="export" type="button">백업 저장</button>
+      <button id="import" type="button">백업 합치기</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <main>
+    <div id="summary" class="summary"></div>
+    <div id="map"></div>
+    <div id="calendar"></div>
+  </main>
+  </div>
+  <p id="toast" class="toast" role="status"></p>
+  <noscript>이 페이지를 쓰려면 자바스크립트를 켜 주세요.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
