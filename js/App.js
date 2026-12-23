@@ -8,7 +8,7 @@ import { Router } from "./Router.js";
 import { el } from "./ui/dom.js";
 import { SemesterMap } from "./ui/SemesterMap.js";
 import { MemberCalendarView, OverviewCalendarView } from "./ui/CalendarView.js";
-import { SessionDialog, CompareDialog, MemberDialog, RoomDialog } from "./ui/dialogs.js";
+import { SessionDialog, CompareDialog, MemberDialog, HelpDialog, RoomDialog } from "./ui/dialogs.js";
 
 const STATUS_TEXT = {
   local: "이 브라우저에만 저장돼요",
@@ -135,7 +135,9 @@ export class App {
     this.#ui.summary.replaceChildren(
       el("h1", {}, member ? `${member.name}의 계획` : "전체 보기"),
       el("p", {}, line),
-      member ? el("button", { type: "button", class: "quiet-button", onclick: () => this.#editMember(member) }, "이용자 수정") : "");
+      el("div", { class: "summary-actions" },
+        member && el("button", { type: "button", class: "quiet-button", onclick: () => this.#editMember(member) }, "이용자 수정"),
+        el("button", { type: "button", class: "help-button", onclick: () => new HelpDialog().open() }, "사용 방법")));
   }
 
   #writtenCount(member) {

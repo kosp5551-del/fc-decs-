@@ -18,9 +18,10 @@ export class SemesterMap {
       weeks.push(monday);
     }
     return el("div", { class: "map", "aria-hidden": "true" }, weeks.map((monday, index) => {
-      const isNewMonth = index === 0 || monday.month !== weeks[index - 1].month;
+      const { month } = monday.addDays(2); // 달이 걸친 주는 수요일 기준
+      const isNewMonth = index === 0 || month !== weeks[index - 1].addDays(2).month;
       return el("div", { class: "map-week" },
-        el("span", { class: "map-month" }, isNewMonth ? `${monday.month}월` : ""),
+        el("span", { class: "map-month" }, isNewMonth ? `${month}월` : ""),
         [monday, monday.addDays(2)].map((date) => this.#renderCell(date)));
     }));
   }

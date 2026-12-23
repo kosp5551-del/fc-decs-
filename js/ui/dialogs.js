@@ -121,6 +121,33 @@ export class MemberDialog extends Dialog {
   }
 }
 
+/** 사용 방법을 알려주는 창 */
+export class HelpDialog extends Dialog {
+  static #STEPS = [
+    ["내 이름 누르기", "이용자 목록에서 내 이름을 누르면 내 페이지가 열려요. 이름이 이미 있으면 새로 추가하지 마세요."],
+    ["날짜 누르기", "점선으로 된 “+ 세션 적기” 칸을 누르면 입력창이 열려요. 세션은 월·수에 있고, 휴회 기간에는 칸이 없어요."],
+    ["세 칸 적기", [
+      ["세션 주최자", "그날 세션을 맡는 사람. 예: 홍길동"],
+      ["세션명", "세션 제목. 예: 재무제표 읽는 법"],
+      ["세션 내용", "진행 순서, 다룰 주제, 준비물 등을 자유롭게"],
+    ]],
+    ["저장 누르기", "저장을 눌러야 다른 사람에게도 보여요. 아직 못 정한 칸은 비워 두고 나중에 채워도 돼요."],
+    ["전체 보기로 비교하기", "“전체 보기”에서 모두의 계획을 볼 수 있어요. 날짜를 누르면 그날 계획을 나란히 비교해요."],
+  ];
+
+  constructor() {
+    super("사용 방법", { sheet: true });
+    this.form.append(
+      el("ol", { class: "steps" }, HelpDialog.#STEPS.map(([title, detail]) => el("li", {},
+        el("h3", {}, title),
+        Array.isArray(detail)
+          ? el("dl", {}, detail.map(([term, text]) => [el("dt", {}, term), el("dd", {}, text)]).flat())
+          : el("p", {}, detail)))),
+      el("p", { class: "dialog-note" }, "고치려면 적은 날짜를 다시 누르세요. 그날 쉬자는 의견이면 “이 날은 휴회”에 체크하세요."),
+      el("p", { class: "dialog-note" }, "로그인이 없어서 다른 사람 페이지도 고쳐져요. 내 페이지에만 적고, 링크는 학회 밖으로 보내지 마세요."));
+  }
+}
+
 /** 공유 모드에서 참여 코드가 없을 때 뜨는 창 */
 export class RoomDialog extends Dialog {
   constructor({ createCode, onReady }) {

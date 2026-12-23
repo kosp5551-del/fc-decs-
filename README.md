@@ -46,7 +46,7 @@
 | `PlanRepository` | 이용자와 기록의 추가, 수정, 삭제, 백업 |
 | `CalendarView` → `MemberCalendarView`, `OverviewCalendarView` | 달력 화면 |
 | `SemesterMap` | 한 학기를 압축한 상단 지도 |
-| `Dialog` → `SessionDialog`, `CompareDialog`, `MemberDialog`, `RoomDialog` | 입력 창 |
+| `Dialog` → `SessionDialog`, `CompareDialog`, `MemberDialog`, `HelpDialog`, `RoomDialog` | 입력 창 |
 | `Router`, `App` | 주소 관리, 전체 연결 |
 
 ## 내 컴퓨터에서 실행

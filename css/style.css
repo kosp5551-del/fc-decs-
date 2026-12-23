@@ -76,7 +76,7 @@ main { width: 100%; max-width: 1280px; padding: 30px 36px 88px; }
 .summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
 .summary h1 { font-size: 34px; font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
 .summary p { color: var(--muted); }
-.summary .quiet-button { margin-left: auto; }
+.summary-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .loading { padding: 48px 0; color: var(--muted); }
 
 /* 한 학기 지도 */
@@ -179,6 +179,19 @@ dialog header button { margin-right: -14px; }
 dialog footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 dialog footer .danger-button { margin-right: auto; margin-left: -14px; }
 dialog footer .primary-button { min-width: 88px; }
+.steps { display: grid; gap: 18px; margin: 18px 0 6px; padding: 0; counter-reset: step; list-style: none; }
+.steps li { position: relative; padding-left: 38px; counter-increment: step; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 25px; height: 25px;
+  border-radius: 8px; background: var(--ink); color: var(--ground); font-size: 14px; font-weight: 700;
+}
+.steps h3 { margin: 0; font-size: 16px; }
+.steps p, .steps dd { color: var(--muted); }
+.steps dl { margin: 4px 0 0; }
+.steps dt { font-weight: 600; }
+.steps dd { margin: 0 0 6px; }
+.sheet .dialog-note { margin-top: 10px; }
+.sheet .dialog-note.owner { margin-top: 0; }
 .compare { display: grid; gap: 8px; margin-top: 16px; list-style: none; }
 .compare li { padding: 11px 14px; border-radius: 10px; background: var(--tint); }
 .compare a { color: var(--deep); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
@@ -210,7 +223,7 @@ dialog footer .primary-button { min-width: 88px; }
 }
 @media (max-width: 640px) {
   .summary h1 { font-size: 28px; }
-  .summary .quiet-button { margin-left: 0; padding: 0; }
+  .summary-actions { flex-direction: row-reverse; margin: 8px 0 0; }
   .map { gap: 2px; margin: 12px 0 32px; }
   .map-week { gap: 2px; }
   .map-cell { height: 26px; border-radius: 4px; font-size: 0; }
